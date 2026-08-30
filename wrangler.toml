@@ -1,0 +1,20 @@
+# Curral Digital — configuração do projeto Cloudflare Pages
+#
+# Com esse arquivo, o wrangler já sabe qual pasta publicar, qual o nome do
+# projeto, e qual banco D1 usar — sem precisar configurar nada pelo dashboard.
+#
+# ANTES DE PUBLICAR PELA PRIMEIRA VEZ:
+# 1. Crie um banco D1 NOVO no Cloudflare (nome sugerido: curralagpecus-v2)
+# 2. Rode o schema.sql nesse banco novo (Console do banco, no dashboard)
+# 3. No dashboard, abra o banco novo e copie o "Database ID" dele
+# 4. Cole esse ID no lugar de SEU_DATABASE_ID_AQUI, logo abaixo
+# 5. Salve este arquivo
+
+name = "curralagpecus"
+pages_build_output_dir = "public"
+compatibility_date = "2026-08-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "curralagpecus"
+database_id = "45f0d774-8143-4c39-a071-f6d5fc23e44e"
