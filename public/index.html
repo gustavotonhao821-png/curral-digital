@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <title>Curral Digital — Controle de Recria e Engorda</title>
+    <meta name="description" content="Controle de recria e engorda: pesagens, suplementos, pasto/arrendamento, lotes e relatórios." />
+
+    <!-- Ícone simples inline (brinco/tag) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231F2E1A'/%3E%3Crect x='6' y='8' width='12' height='8' rx='2' fill='%23B5772A'/%3E%3C/svg%3E"
+    />
+
+    <!-- Deixa o app instalável na tela inicial do celular (modo standalone) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#1F2E1A" />
+
+    <!-- Tailwind via CDN: gera as classes utilitárias usadas no app, sem precisar de build. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      html, body, #root { height: 100%; }
+      body { margin: 0; background: #F3F4EE; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="/app.js"></script>
+    <script>
+      // Registra o service worker: guarda o app no aparelho pra ele abrir mesmo sem sinal.
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
